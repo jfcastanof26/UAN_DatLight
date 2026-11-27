@@ -1,3 +1,3 @@
 # Documento final
 
-Incorporaremos el libro final del trabajo de grado una vez concluido y aprobado.
+Esta sección está destinada al libro final del trabajo de grado, que se incorporará una vez concluido y aprobado.

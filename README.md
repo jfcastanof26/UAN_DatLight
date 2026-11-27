@@ -2,9 +2,9 @@
 
 ## Sistema de comunicación bidireccional por luz visible basado en SiPM
 
-Con DatLight desarrollamos una tecnología de comunicación óptica inalámbrica en la Universidad Antonio Nariño (UAN), con origen en LabDet-UAN y continuidad experimental en la sede Villavicencio. Exploramos el uso de iluminación LED para transmitir información mediante luz visible (VLC), con receptores ópticos basados en fotomultiplicadores de silicio (SiPM).
+DatLight es una tecnología de comunicación óptica inalámbrica desarrollada en la Universidad Antonio Nariño (UAN), con origen en LabDet-UAN y continuidad experimental en la sede Villavicencio. Su desarrollo explora el uso de iluminación LED para transmitir información mediante luz visible (VLC), con receptores ópticos basados en fotomultiplicadores de silicio (SiPM).
 
-En este repositorio documentamos nuestro desarrollo científico y tecnológico, sus antecedentes de propiedad intelectual y el prototipo experimental punto a punto. En la versión actual utilizamos dos estaciones STM32 y comunicación UART asíncrona aplicada a modulación óptica OOK.
+El repositorio documenta el desarrollo científico y tecnológico, sus antecedentes de propiedad intelectual y el prototipo experimental punto a punto. La versión actual utiliza dos estaciones STM32 y comunicación UART asíncrona aplicada a modulación óptica OOK.
 
 ## Inventores originales
 
@@ -19,11 +19,11 @@ En este repositorio documentamos nuestro desarrollo científico y tecnológico, 
 
 Dirección: Dr. Javier Castaño.
 
-En el desarrollo de esta versión contamos con asistencia de ChatGPT Plus para programación y documentación.
+El desarrollo de esta versión cuenta con asistencia de ChatGPT Plus en programación, documentación técnica, estructuración, organización, actualización y mantenimiento del repositorio GitHub. La concepción, dirección científica y tecnológica, decisiones de diseño y validación experimental corresponden al equipo de desarrollo de DatLight.
 
 ## Propiedad intelectual
 
-Relacionamos el receptor óptico LiRe con la familia de patentes sobre recepción de señales ópticas de baja potencia en condiciones de alta incidencia de luz de fondo:
+El receptor óptico LiRe se relaciona con la familia de patentes sobre recepción de señales ópticas de baja potencia en condiciones de alta incidencia de luz de fondo:
 
 - Estados Unidos: [US 11,177,882](https://patents.justia.com/patent/11177882), concedida el 16 de noviembre de 2021 a la Universidad Antonio Nariño.
 - Colombia: expediente NC2018/0007716.
@@ -31,17 +31,17 @@ Relacionamos el receptor óptico LiRe con la familia de patentes sobre recepció
 
 La tecnología de acceso múltiple corresponde al expediente colombiano NC2017/0004818: dispositivo transceptor multiusuario óptico inalámbrico basado en SiPM y barrera opaca para separar los canales de subida y bajada.
 
-Los tres inventores indicados anteriormente están asociados a estas referencias. Distinguimos los números de expediente de los números definitivos de concesión, cuya verificación está pendiente en Colombia y México. Referencia complementaria: [CvLAC](https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do?cod_rh=0000458279).
+Los tres inventores indicados anteriormente están asociados a estas referencias. Los números de expediente se distinguen de los números definitivos de concesión, cuya verificación está pendiente en Colombia y México. Referencia complementaria: [CvLAC](https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do?cod_rh=0000458279).
 
-La publicación de nuestro repositorio no constituye una licencia de explotación de las patentes ni una autorización general para reutilizar el código. Conservamos las licencias originales de los componentes de terceros; tenemos pendiente definir la licencia de nuestro código.
+La publicación del repositorio no constituye una licencia de explotación de las patentes ni una autorización general para reutilizar el código. Las licencias originales de los componentes de terceros se conservan; la licencia del código propio está pendiente de definición.
 
 ## Arquitectura de la versión experimental
 
-Empleamos dos estaciones STM32F407VET6, cada una prevista con un transmisor DatLight LiTra y un receptor DatLight LiRe. Configuramos USART1 a 2 Mbit/s en formato 8N1 (PA9 TX, PA10 RX), con DMA independiente y USB CDC para controlar las estaciones desde un computador.
+La arquitectura comprende dos estaciones STM32F407VET6, cada una prevista con un transmisor DatLight LiTra y un receptor DatLight LiRe. USART1 opera a 2 Mbit/s en formato 8N1 (PA9 TX, PA10 RX), con DMA independiente y USB CDC para el control de las estaciones desde un computador.
 
-En nuestro firmware DatLight UART V1.1 implementamos simplex A→B, simplex B→A y eco alternado A→B→A y B→A→B. En eco devolvemos exactamente el bloque recibido antes de iniciar el siguiente intercambio. En esta versión no implementamos full-duplex de aplicación. Utilizamos el enlace eléctrico cableado como referencia para la posterior integración óptica.
+El firmware DatLight UART V1.1 implementa simplex A→B, simplex B→A y eco alternado A→B→A y B→A→B. La modalidad de eco devuelve exactamente el bloque recibido antes de iniciar el siguiente intercambio. Esta versión no implementa full-duplex de aplicación. El enlace eléctrico cableado constituye la referencia para la posterior integración óptica.
 
-Desarrollamos el firmware en C, con HAL y CMSIS, en una arquitectura bare metal que combina DMA, interrupciones y un bucle cooperativo. Detallamos las decisiones de diseño, el aprovechamiento de recursos y las posibilidades de optimización en nuestra [documentación del firmware](documentacion/firmware.md).
+El firmware está desarrollado en C, con HAL y CMSIS, en una arquitectura bare metal que combina DMA, interrupciones y un bucle cooperativo. Las decisiones de diseño, el aprovechamiento de recursos y las posibilidades de optimización se detallan en la [documentación del firmware](documentacion/firmware.md).
 
 ## Estado experimental — 27 de noviembre de 2026
 
@@ -56,7 +56,7 @@ Desarrollamos el firmware en C, con HAL y CMSIS, en una arquitectura bare metal 
 | Caracterización óptica integrada | — | Pendiente |
 | Ethernet–UART óptico transparente | — | Desarrollo futuro |
 
-Conservamos los cuatro CSV originales disponibles de nuestras pruebas de eco V1.0 y de GUI V1.1 en [resultados/enlace_electrico](resultados/enlace_electrico). Todos los intercambios registrados fueron satisfactorios. No interpretamos estos resultados como demostración de una BER verdadera nula, funcionamiento full-duplex ni validación del enlace óptico.
+Los cuatro CSV originales disponibles de las pruebas de eco V1.0 y de GUI V1.1 se conservan en [resultados/enlace_electrico](resultados/enlace_electrico). Todos los intercambios registrados fueron satisfactorios. Estos resultados no constituyen una demostración de una BER verdadera nula, funcionamiento full-duplex ni validación del enlace óptico.
 
 ## Organización del repositorio
 
@@ -71,4 +71,4 @@ Conservamos los cuatro CSV originales disponibles de nuestras pruebas de eco V1.
 - [fotografias/](fotografias): sección para evidencia fotográfica original.
 - [trabajo_de_grado/](trabajo_de_grado): propuesta ajustada a STM32F407VET6 y futuro documento final.
 
-En nuestro [inventario de actualización](documentacion/inventario.md) distinguimos los materiales publicados de los pendientes.
+El [inventario de actualización](documentacion/inventario.md) distingue los materiales publicados de los pendientes.

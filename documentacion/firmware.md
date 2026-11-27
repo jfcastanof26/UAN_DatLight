@@ -1,20 +1,20 @@
 # Firmware DatLight UART V1.1 — Simplex & Echo
 
-Desarrollamos nuestro firmware en lenguaje C con STM32CubeIDE 1.17.0, STM32F407VET6, HAL y CMSIS. Configuramos USART1 a 2 Mbit/s 8N1, PA9 TX y PA10 RX, sobremuestreo 16. Utilizamos HSE de 8 MHz, SYSCLK de 168 MHz, APB2 de 84 MHz y USB de 48 MHz. Implementamos DMA2 Stream2 RX circular (8192 bytes) y DMA2 Stream7 TX normal (4096 bytes), sin FreeRTOS. Dimensionamos el buffer RX por encima del bloque máximo para evitar una vuelta durante una prueba válida.
+El firmware está desarrollado en lenguaje C con STM32CubeIDE 1.17.0, STM32F407VET6, HAL y CMSIS. USART1 está configurada a 2 Mbit/s 8N1, PA9 TX y PA10 RX, sobremuestreo 16. La configuración de reloj comprende HSE de 8 MHz, SYSCLK de 168 MHz, APB2 de 84 MHz y USB de 48 MHz. La implementación utiliza DMA2 Stream2 RX circular (8192 bytes) y DMA2 Stream7 TX normal (4096 bytes), sin FreeRTOS. El buffer RX supera el tamaño máximo del bloque para evitar una vuelta durante una prueba válida.
 
 ## Lógica y protocolo
 
-Organizamos el firmware en un bucle cooperativo que ejecuta `Bridge_USB_Task()`, `Reply_Task()` y `Test_Task()`. Generamos datos incrementales con `pattern()`, verificamos la recepción y los errores mediante XOR y `popcount8()` en `snapshot_rx()`, e iniciamos DMA TX mediante `launch_tx()`. En el respondedor de eco esperamos la guarda de 3 ms, copiamos el bloque recibido y retornamos exactamente sus bytes. Los callbacks contabilizan finalización y errores; `finish_test()` aborta UART/DMA al finalizar y conserva los resultados.
+El firmware se organiza en un bucle cooperativo que ejecuta `Bridge_USB_Task()`, `Reply_Task()` y `Test_Task()`. La función `pattern()` genera datos incrementales; `snapshot_rx()` verifica la recepción y los errores mediante XOR y `popcount8()`; `launch_tx()` inicia DMA TX. El respondedor de eco espera la guarda de 3 ms, copia el bloque recibido y retorna exactamente sus bytes. Los callbacks contabilizan finalización y errores; `finish_test()` aborta UART/DMA al finalizar y conserva los resultados.
 
-Con `ARM n seed role` configuramos el tamaño (1–4096), la semilla (0–255) y el rol (0 eco iniciador, 1 eco respondedor, 2 simplex transmisor, 3 simplex receptor). Otros comandos: `ID`, `START`, `STATUS`, `RESULTS`, `STOP`. Estados: 0 inactivo, 1 armado, 2 ejecutando, 3 terminado. Controlamos las pruebas desde el computador por CDC y recuperamos los resultados; los bytes experimentales viajan exclusivamente por USART1. No implementamos transmisión simultánea de aplicación.
+El comando `ARM n seed role` configura el tamaño (1–4096), la semilla (0–255) y el rol (0 eco iniciador, 1 eco respondedor, 2 simplex transmisor, 3 simplex receptor). Otros comandos: `ID`, `START`, `STATUS`, `RESULTS`, `STOP`. Estados: 0 inactivo, 1 armado, 2 ejecutando, 3 terminado. El computador controla las pruebas por CDC y recupera los resultados; los bytes experimentales viajan exclusivamente por USART1. La versión no implementa transmisión simultánea de aplicación.
 
 ## Versiones
 
-En V1.1 conservamos el diseño de DMA y de eco de V1.0 e incorporamos los roles simplex. Publicamos nuestro [proyecto completo](../firmware/DatLight_UART) con el main.c V1.1 y conservamos la [V1.0 histórica](../firmware/versiones/echo_v1_0). Obtuvimos resultados satisfactorios en las pruebas eléctricas básica y extendida corta de V1.1; tenemos pendiente la integración óptica.
+V1.1 conserva el diseño de DMA y de eco de V1.0 e incorpora los roles simplex. El [proyecto completo](../firmware/DatLight_UART) incluye main.c V1.1 y el repositorio conserva la [V1.0 histórica](../firmware/versiones/echo_v1_0). Las pruebas eléctricas básica y extendida corta de V1.1 fueron satisfactorias; la integración óptica está pendiente.
 
 ## Aprovechamiento de recursos del STM32F407VET6
 
-**27 de noviembre de 2026.** Describimos el diseño a partir de nuestro código V1.1: [main.c](../firmware/DatLight_UART/Core/Src/main.c), [stm32f4xx_hal_msp.c](../firmware/DatLight_UART/Core/Src/stm32f4xx_hal_msp.c), [stm32f4xx_it.c](../firmware/DatLight_UART/Core/Src/stm32f4xx_it.c) y [usbd_cdc_if.c](../firmware/DatLight_UART/USB_DEVICE/App/usbd_cdc_if.c). Diferenciamos el aprovechamiento de recursos implementado de la eficiencia computacional y energética, que aún no hemos cuantificado.
+**27 de noviembre de 2026.** La descripción técnica se fundamenta en el código V1.1: [main.c](../firmware/DatLight_UART/Core/Src/main.c), [stm32f4xx_hal_msp.c](../firmware/DatLight_UART/Core/Src/stm32f4xx_hal_msp.c), [stm32f4xx_it.c](../firmware/DatLight_UART/Core/Src/stm32f4xx_it.c) y [usbd_cdc_if.c](../firmware/DatLight_UART/USB_DEVICE/App/usbd_cdc_if.c). El aprovechamiento de los recursos de hardware debe distinguirse de la eficiencia computacional y energética, todavía no cuantificada.
 
 | Recurso | Implementación | Evaluación de diseño |
 |---|---|---|
@@ -22,14 +22,14 @@ En V1.1 conservamos el diseño de DMA y de eco de V1.0 e incorporamos los roles 
 | DMA TX | DMA2 Stream7, canal 4, normal, prioridad baja | Adecuado para transmisión de bloques |
 | Interrupciones USART1, DMA y USB | Habilitadas; callbacks breves | Procesamiento diferido al bucle principal |
 | SysTick | Base temporal de 1 ms | Suficiente para las pruebas actuales |
-| TIMx | No inicializamos temporizadores de propósito general | Posible mejora de resolución |
-| NVIC | USART1 y ambos streams DMA con prioridad 0 | Revisaremos si incorporamos más periféricos |
+| TIMx | Sin temporizadores de propósito general inicializados | Posible mejora de resolución |
+| NVIC | USART1 y ambos streams DMA con prioridad 0 | Revisión pertinente al incorporar más periféricos |
 | Arquitectura | Bare metal, bucle cooperativo e interrupciones | Híbrida; mantiene sondeo continuo |
 | Bajo consumo | Sin optimización específica | Pendiente de evaluar |
 
 ### DMA y memoria
 
-Utilizamos `HAL_UART_Transmit_DMA()` y `HAL_UART_Receive_DMA()` para delegar el movimiento de bytes entre USART1 y la SRAM. Configuramos alineación por byte, incremento de memoria, dirección fija de periférico y FIFO deshabilitada. Reservamos estáticamente 4096 bytes para TX y 8192 para RX (12 KiB en total). No necesitamos una interrupción de aplicación por cada carácter.
+Las funciones `HAL_UART_Transmit_DMA()` y `HAL_UART_Receive_DMA()` permiten delegar el movimiento de bytes entre USART1 y la SRAM. La configuración incluye alineación por byte, incremento de memoria, dirección fija de periférico y FIFO deshabilitada. La implementación reserva estáticamente 4096 bytes para TX y 8192 para RX (12 KiB en total). No se requiere una interrupción de aplicación por cada carácter.
 
 ```mermaid
 flowchart LR
@@ -41,7 +41,7 @@ flowchart LR
     RX -. verifica .-> CPU
 ```
 
-A partir de la configuración nominal de 2 Mbit/s, 8N1 y CPU a 168 MHz, calculamos:
+La configuración nominal de 2 Mbit/s, 8N1 y CPU a 168 MHz permite obtener los siguientes valores teóricos:
 
 | Magnitud teórica | Valor |
 |---|---:|
@@ -52,21 +52,21 @@ A partir de la configuración nominal de 2 Mbit/s, 8N1 y CPU a 168 MHz, calculam
 | Interrupciones por segundo en una solución hipotética de una IRQ por carácter | 200000 |
 | Tiempo ideal de transmisión de 4096 bytes | 20,48 ms |
 
-Estos valores son cálculos nominales, no mediciones de ocupación del procesador. Con DMA evitamos la carga de atención individual de caracteres. En `snapshot_rx()` consultamos el contador residual, verificamos el avance de recepción, empleamos una barrera de memoria y comparamos los bytes nuevos. Detectamos exceso de datos y vueltas del buffer. No utilizamos el buffer circular como cola de flujo continuo en esta versión.
+Estos valores son cálculos nominales, no mediciones de ocupación del procesador. El DMA evita la carga de atención individual de caracteres. La función `snapshot_rx()` consulta el contador residual, verifica el avance de recepción, emplea una barrera de memoria y compara los bytes nuevos. La función detecta exceso de datos y vueltas del buffer. En esta versión el buffer circular no funciona como cola de flujo continuo.
 
 ### Interrupciones y prioridades
 
-Mantenemos breves los callbacks de aplicación: `HAL_UART_TxCpltCallback()` registra el instante de finalización y activa una bandera; `HAL_UART_RxCpltCallback()` contabiliza las vueltas del buffer; `HAL_UART_ErrorCallback()` registra los códigos y contadores PE, NE, FE, ORE y DMA. Los handlers USART1, DMA2 Stream2, DMA2 Stream7 y USB OTG FS delegan en HAL.
+Los callbacks de aplicación realizan operaciones breves: `HAL_UART_TxCpltCallback()` registra el instante de finalización y activa una bandera; `HAL_UART_RxCpltCallback()` contabiliza las vueltas del buffer; `HAL_UART_ErrorCallback()` registra los códigos y contadores PE, NE, FE, ORE y DMA. Los handlers USART1, DMA2 Stream2, DMA2 Stream7 y USB OTG FS delegan en HAL.
 
-Procesamos los comandos USB fuera del callback de recepción. Protegemos el estado USB y las copias mediante secciones críticas con interrupciones temporalmente deshabilitadas; todavía no hemos medido su duración. Configuramos USART1 y los dos streams DMA con prioridad NVIC 0 y subprioridad 0. Distinguimos estas prioridades de las de arbitraje DMA (RX muy alta, TX baja). La configuración ha funcionado en las pruebas eléctricas, pero no afirmamos que sea óptima para futuras ampliaciones.
+El procesamiento de comandos USB se realiza fuera del callback de recepción. Las secciones críticas protegen el estado USB y las copias mediante la deshabilitación temporal de interrupciones; su duración no se ha medido. USART1 y ambos streams DMA tienen prioridad NVIC 0 y subprioridad 0. Estas prioridades son independientes de las de arbitraje DMA (RX muy alta, TX baja). La configuración ha funcionado en las pruebas eléctricas, pero su optimalidad para futuras ampliaciones no está demostrada.
 
 ### Temporización
 
-Empleamos SysTick mediante `HAL_GetTick()` para registrar TX_MS y TEST_MS, implementar la guarda de 3 ms y supervisar los timeout de armado (10000 ms) y ejecución (2500 ms). No inicializamos TIMx en V1.1.
+El firmware emplea SysTick mediante `HAL_GetTick()` para registrar TX_MS y TEST_MS, implementar la guarda de 3 ms y supervisar los timeout de armado (10000 ms) y ejecución (2500 ms). V1.1 no inicializa TIMx.
 
-La resolución nominal de 1 ms limita la capacidad de distinguir variaciones pequeñas. TEST_MS incluye la lógica de finalización y guardas; en el iniciador de eco representa el intercambio completo según nuestras marcas de tiempo, no exclusivamente la propagación óptica ni un RTT físico puro. Mediciones iguales a 47 ms no implican duraciones idénticas por debajo de la resolución.
+La resolución nominal de 1 ms limita la capacidad de distinguir variaciones pequeñas. TEST_MS incluye la lógica de finalización y guardas; en el iniciador de eco representa el intercambio completo según las marcas de tiempo del firmware, no exclusivamente la propagación óptica ni un RTT físico puro. Mediciones iguales a 47 ms no implican duraciones idénticas por debajo de la resolución.
 
-Para una futura caracterización de latencia consideramos TIM2 o TIM5, de 32 bits, con base de 1 MHz y marcas de 1 µs. Esta configuración mejoraría nominalmente la resolución 1000 veces, sin garantizar por sí sola exactitud de 1 µs. Deberemos evaluar el reloj, la latencia de captura y la definición de los eventos.
+Una posible ampliación para la caracterización de latencia consiste en utilizar TIM2 o TIM5, de 32 bits, con base de 1 MHz y marcas de 1 µs. Esta configuración mejoraría nominalmente la resolución 1000 veces, sin garantizar por sí sola exactitud de 1 µs. La evaluación deberá considerar el reloj, la latencia de captura y la definición de los eventos.
 
 ### Bucle cooperativo y eficiencia
 
@@ -79,10 +79,10 @@ while (1)
 }
 ```
 
-Evitamos `HAL_Delay()` en la lógica normal de las pruebas. Combinamos interrupciones con sondeo continuo del estado y del contador DMA durante la prueba. Priorizamos la respuesta rápida y la sencillez de la máquina de estados; todavía no implementamos modos de espera de bajo consumo.
+La lógica normal de las pruebas no utiliza `HAL_Delay()`. La arquitectura combina interrupciones con sondeo continuo del estado y del contador DMA durante la prueba. El diseño prioriza la respuesta rápida y la sencillez de la máquina de estados; no implementa todavía modos de espera de bajo consumo.
 
 ### Posibilidades de optimización
 
-Consideramos conservar DMA y los buffers estáticos; evaluar TIM2/TIM5, las prioridades NVIC y las latencias; estudiar eventos DMA de media transferencia, transferencia completa y UART IDLE para reducir el sondeo; y valorar una tabla de búsqueda para el conteo de bits si las mediciones justifican esa modificación. También podremos evaluar modos de espera compatibles con USB y USART.
+Entre las posibilidades de optimización se encuentran el uso de TIM2/TIM5, la revisión de las prioridades NVIC y las latencias, el procesamiento mediante eventos DMA de media transferencia, transferencia completa y UART IDLE para reducir el sondeo, y una tabla de búsqueda para el conteo de bits si las mediciones justifican el cambio. El DMA y los buffers estáticos constituyen una base adecuada. También cabe evaluar modos de espera compatibles con USB y USART.
 
-Por ahora conservamos V1.1 para las pruebas ópticas. No hemos medido directamente ocupación de CPU, ciclos de ejecución, latencia de interrupciones ni consumo energético. No presentamos estas propuestas como mejoras implementadas o experimentalmente validadas.
+La decisión del equipo de desarrollo es conservar V1.1 para las pruebas ópticas inmediatas. La ocupación de CPU, los ciclos de ejecución, la latencia de interrupciones y el consumo energético aún no se han medido directamente. Las optimizaciones descritas son posibilidades de desarrollo, no mejoras implementadas ni experimentalmente validadas.

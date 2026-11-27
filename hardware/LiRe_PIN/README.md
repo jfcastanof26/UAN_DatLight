@@ -1,3 +1,3 @@
 # DatLight LiRe PIN
 
-Desarrollamos nuestro receptor de referencia con fotodiodo PIN, TIA y comparador. Tenemos pendiente publicar el esquemático y PCB definitivos, fotografías y mediciones originales.
+Receptor de referencia con fotodiodo PIN, TIA y comparador. Pendientes de publicación: esquemático y PCB definitivos, fotografías y mediciones originales.

@@ -1,3 +1,3 @@
 # Alimentación
 
-Generamos la polarización inversa de los SiPM mediante conversión DC-DC. Tenemos pendiente documentar el esquema definitivo, tensiones medidas, rizado y ruido. En el montaje mantenemos la tensión de polarización separada de las entradas del STM32.
+La polarización inversa de los SiPM se genera mediante conversión DC-DC. Está pendiente la documentación del esquema definitivo, tensiones medidas, rizado y ruido. La tensión de polarización debe mantenerse separada de las entradas del STM32.

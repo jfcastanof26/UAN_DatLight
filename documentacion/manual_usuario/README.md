@@ -1,3 +1,3 @@
 # Manual de usuario
 
-Estamos preparando el manual definitivo. Nuestro flujo de operación provisional es: seleccionar COM A/B distintos, verificar identificación V1.1, seleccionar modalidad, perfil y tamaño de bloque, registrar condiciones y ejecutar. Importar CSV y consultar gráficas. Incorporaremos las capturas definitivas después de validar la revisión gráfica.
+El flujo provisional de operación comprende la selección de COM A/B distintos, verificación de la identificación V1.1, selección de modalidad, perfil y tamaño de bloque, registro de condiciones y ejecución. El CSV puede importarse para consultar el análisis y las gráficas. El manual definitivo incluirá capturas de la revisión gráfica validada.

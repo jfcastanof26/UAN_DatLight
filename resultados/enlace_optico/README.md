@@ -1,3 +1,3 @@
 # Resultados ópticos
 
-Tenemos pendiente la validación integrada. Documentaremos nuestras mediciones por receptor, sentido, distancia, iluminación, polarización, velocidad y configuración. Conservamos los resultados eléctricos en su sección independiente.
+La validación integrada está pendiente. Las mediciones se documentarán por receptor, sentido, distancia, iluminación, polarización, velocidad y configuración. Los resultados eléctricos se conservan en una sección independiente.
