@@ -8,12 +8,18 @@
 | STM32CubeMX | 6.13.0 |
 | Base de datos CubeMX | DB.6.0.130 |
 | Paquete STM32Cube FW_F4 | 1.28.3 |
-| Compilador | GNU ARM GCC (arm-none-eabi-gcc); versión exacta pendiente de registro |
+| Compilador | GNU ARM GCC 12.3.1 (arm-none-eabi-gcc), GNU Tools for STM32 12.3.rel1.20240926-1715 |
 | Microcontrolador | STM32F407VET6 (ARM Cortex-M4) |
 | Lenguaje y arquitectura | C, bare metal |
 | Bibliotecas | HAL, CMSIS, STM32 USB Device Library CDC incluidas en el proyecto |
 
-Las versiones de CubeMX, base de datos y paquete de firmware proceden del archivo [DatLight_UART.ioc](../firmware/DatLight_UART/DatLight_UART.ioc). La configuración del compilador se conserva en [.cproject](../firmware/DatLight_UART/.cproject). La versión exacta de GCC deberá obtenerse de la herramienta utilizada realmente por CubeIDE, mediante `arm-none-eabi-gcc --version` con el ejecutable seleccionado por el IDE. No debe deducirse de la versión del IDE.
+Las versiones de CubeMX, base de datos y paquete de firmware proceden del archivo [DatLight_UART.ioc](../firmware/DatLight_UART/DatLight_UART.ioc). La configuración del compilador se conserva en [.cproject](../firmware/DatLight_UART/.cproject). La versión del compilador se verificó el 27 de noviembre de 2026 mediante `arm-none-eabi-gcc.exe --version`, ejecutando el binario de GNU Tools for STM32 incluido en la instalación de STM32CubeIDE 1.17.0. La salida registrada fue:
+
+```text
+arm-none-eabi-gcc.exe (GNU Tools for STM32 12.3.rel1.20240926-1715) 12.3.1 20230626
+```
+
+El complemento instalado corresponde a `com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.12.3.rel1.win32_1.1.0.202410251130`. La versión de GCC queda confirmada para ese ejecutable; la selección efectiva del compilador en una nueva compilación deberá verificarse en el IDE.
 
 ## DatLight TestBench V1.1
 
@@ -27,7 +33,7 @@ Registro del entorno local de Windows del 27 de noviembre de 2026, obtenido medi
 | PySerial | 3.5 |
 | Matplotlib | 3.11.2 |
 | NumPy | 2.4.6 |
-| Sistema operativo | Windows (edición y compilación exactas pendientes de registro) |
+| Sistema operativo | Windows 10 Pro, versión 22H2, compilación 19045.6466 (verificada mediante winver) |
 | Entorno virtual | .venv |
 
 El [archivo requirements_lock.txt](../software/DatLight_TestBench/requirements_lock.txt) conserva las 18 entradas del resultado de pip freeze sin modificar sus versiones. Incluye paquetes auxiliares y componentes instalados que no necesariamente son dependencias directas de TestBench. El archivo [requirements_datlight.txt](../software/DatLight_TestBench/requirements_datlight.txt) conserva las tres dependencias directas sin fijar versiones. El BAT original permanece sin cambios: admite Python >= 3.10, busca preferentemente 3.12 y después 3.11 cuando crea un entorno nuevo; esto no equivale a una certificación de compatibilidad con todas las versiones.

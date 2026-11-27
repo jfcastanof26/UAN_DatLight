@@ -6,4 +6,4 @@ La revisión gráfica actual incorpora mejoras de registro, perfil básico, aná
 
 ## Entorno registrado
 
-Python 3.11.9, pip 24.0, PySide6 6.12.0, PySerial 3.5, Matplotlib 3.11.2 y NumPy 2.4.6. El [archivo requirements_lock.txt](requirements_lock.txt) registra el entorno completo. El BAT continúa utilizando las dependencias flexibles originales. Véase [reproducibilidad](../../documentacion/entorno_desarrollo.md).
+Windows 10 Pro, versión 22H2, compilación 19045.6466. Python 3.11.9, pip 24.0, PySide6 6.12.0, PySerial 3.5, Matplotlib 3.11.2 y NumPy 2.4.6. El [archivo requirements_lock.txt](requirements_lock.txt) registra el entorno completo. El BAT continúa utilizando las dependencias flexibles originales. Véase [reproducibilidad](../../documentacion/entorno_desarrollo.md).

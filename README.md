@@ -75,4 +75,4 @@ El [inventario de actualización](documentacion/inventario.md) distingue los mat
 
 ## Entorno de desarrollo
 
-El firmware utiliza STM32CubeIDE 1.17.0, STM32CubeMX 6.13.0 y STM32Cube FW_F4 1.28.3. El entorno local de DatLight TestBench registrado utiliza Python 3.11.9, pip 24.0, PySide6 6.12.0, PySerial 3.5, Matplotlib 3.11.2 y NumPy 2.4.6. Véase [entorno de desarrollo y reproducibilidad](documentacion/entorno_desarrollo.md).
+El firmware utiliza STM32CubeIDE 1.17.0, STM32CubeMX 6.13.0 y STM32Cube FW_F4 1.28.3 y GNU ARM GCC 12.3.1 (GNU Tools for STM32 12.3.rel1.20240926-1715). El sistema operativo registrado es Windows 10 Pro 22H2, compilación 19045.6466. El entorno local de DatLight TestBench registrado utiliza Python 3.11.9, pip 24.0, PySide6 6.12.0, PySerial 3.5, Matplotlib 3.11.2 y NumPy 2.4.6. Véase [entorno de desarrollo y reproducibilidad](documentacion/entorno_desarrollo.md).
