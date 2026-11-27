@@ -21,11 +21,19 @@ Dirección: Dr. Javier Castaño.
 
 El desarrollo de esta versión cuenta con asistencia de ChatGPT Plus en programación, documentación técnica, estructuración, organización, actualización y mantenimiento del repositorio GitHub. La concepción, dirección científica y tecnológica, decisiones de diseño y validación experimental corresponden al equipo de desarrollo de DatLight.
 
+## Desarrollo y financiación institucional
+
+La primera etapa de DatLight corresponde al trabajo de grado **DatLight: prototipo de sistema de comunicación bidireccional por luz visible basado en SiPM**, desarrollado por Santiago Rodríguez Bohada y Karol Mancera, estudiantes de Ingeniería Electrónica de la Universidad Antonio Nariño, Sede Villavicencio, bajo la dirección del Dr. Javier Castaño, Profesor Asociado. Su alcance comprende el enlace óptico bidireccional punto a punto y su caracterización experimental, sin exigir Ethernet/TCP-IP.
+
+El desarrollo del prototipo integral de DatLight, con capacidad proyectada de navegación en Internet mediante una interfaz transparente Ethernet–Luz, es financiado por la Universidad Antonio Nariño a través de la **Convocatoria de Prototipos 2026**. La segunda etapa completa está a cargo del Dr. Javier Castaño y se fundamenta en los resultados de la primera etapa. Incluye la integración del puente Ethernet–UART en ambos extremos del enlace VLC/OOK, con NUCLEO-F767ZI como plataforma seleccionada. La navegación en Internet constituye un objetivo de esta etapa y no un resultado validado hasta la fecha.
+
+La financiación institucional y la responsabilidad de la segunda etapa se registran conforme a la información del equipo de desarrollo; no se consigna número de contrato, monto ni fechas administrativas no aportadas.
+
 ## Propiedad intelectual
 
 El receptor óptico LiRe se relaciona con la familia de patentes sobre recepción de señales ópticas de baja potencia en condiciones de alta incidencia de luz de fondo:
 
-- Estados Unidos: [US 11,177,882](https://patents.justia.com/patent/11177882), concedida el 16 de noviembre de 2021 a la Universidad Antonio Nariño.
+- Estados Unidos: [US 11,177,882](https://patents.google.com/patent/US11177882B2/en), concedida el 16 de noviembre de 2021 a la Universidad Antonio Nariño.
 - Colombia: expediente NC2018/0007716.
 - México: expediente MX/a/2020/005408, publicación MX2020005408A.
 
@@ -82,3 +90,7 @@ El [inventario de actualización](documentacion/inventario.md) distingue los mat
 ## Entorno de desarrollo
 
 El firmware utiliza STM32CubeIDE 1.17.0, STM32CubeMX 6.13.0 y STM32Cube FW_F4 1.28.3 y GNU ARM GCC 12.3.1 (GNU Tools for STM32 12.3.rel1.20240926-1715). El sistema operativo registrado es Windows 10 Pro 22H2, compilación 19045.6466. El entorno local de DatLight TestBench registrado utiliza Python 3.11.9, pip 24.0, PySide6 6.12.0, PySerial 3.5, Matplotlib 3.11.2 y NumPy 2.4.6. Véase [entorno de desarrollo y reproducibilidad](documentacion/entorno_desarrollo.md).
+
+## DatLight LiRe y créditos tecnológicos
+
+Las variantes LiRe S12 y S13 emplean los SiPM MPPC S12571-010C y S13360-6025CS de Hamamatsu Photonics K.K.; LiRe PIN constituye la referencia comparativa. La [descripción de los receptores](documentacion/lire_sipm.md) incluye sus características nominales, implicaciones electrónicas y relación con la patente estadounidense. Se reconoce a [STMicroelectronics](https://www.st.com/) y [Hamamatsu Photonics](https://www.hamamatsu.com/) como fabricantes y proveedores de tecnología. Véase [créditos y referencias oficiales](documentacion/creditos_tecnologicos.md).

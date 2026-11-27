@@ -153,3 +153,13 @@ Referencias: [STM32duino](https://github.com/stm32duino/Arduino_Core_STM32), [AP
 ## 7. Alcance de la validación
 
 Los resultados eléctricos publicados establecen la referencia funcional de firmware y TestBench a 2 Mbit/s. La etapa eléctrica de referencia se considera concluida; las pruebas cableadas adicionales se reservan para diagnóstico. La prioridad experimental es la integración óptica LiTra–LiRe y la caracterización de las tres variantes de receptor. La eficiencia de CPU, consumo, latencias de interrupción y operación a 4 Mbit/s no se han cuantificado todavía. El diseño actual no se presenta como full-duplex de aplicación ni como interfaz Ethernet terminada.
+
+## Desarrollo y financiación institucional
+
+La primera etapa de DatLight corresponde al trabajo de grado **DatLight: prototipo de sistema de comunicación bidireccional por luz visible basado en SiPM**, desarrollado por Santiago Rodríguez Bohada y Karol Mancera, estudiantes de Ingeniería Electrónica de la Universidad Antonio Nariño, Sede Villavicencio, bajo la dirección del Dr. Javier Castaño, Profesor Asociado. Su alcance comprende el enlace óptico bidireccional punto a punto y su caracterización experimental, sin exigir Ethernet/TCP-IP.
+
+El desarrollo del prototipo integral de DatLight, con capacidad proyectada de navegación en Internet mediante una interfaz transparente Ethernet–Luz, es financiado por la Universidad Antonio Nariño a través de la **Convocatoria de Prototipos 2026**. La segunda etapa completa está a cargo del Dr. Javier Castaño y se fundamenta en los resultados de la primera etapa. Incluye la integración del puente Ethernet–UART en ambos extremos del enlace VLC/OOK, con NUCLEO-F767ZI como plataforma seleccionada. La navegación en Internet constituye un objetivo de esta etapa y no un resultado validado hasta la fecha.
+
+La financiación institucional y la responsabilidad de la segunda etapa se registran conforme a la información del equipo de desarrollo; no se consigna número de contrato, monto ni fechas administrativas no aportadas.
+
+Véase [créditos y referencias de fabricantes](creditos_tecnologicos.md).
