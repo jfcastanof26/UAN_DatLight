@@ -53,9 +53,9 @@ El enlace eléctrico de referencia se utiliza para verificar la implementación 
 
 En la prueba básica se transportaron 131 072 bits de datos en ambos sentidos, sin errores observados. El tiempo de ida y retorno registrado fue de 47 ms y 46 ms respectivamente. Esto no implica una BER real nula ni demuestra funcionamiento full-duplex.
 
-## Organización prevista
+## Organización del repositorio
 
-- `propiedad_intelectual/`: referencias y documentos de patentes.
+- `propiedad_intelectual/`: referencias bibliográficas de las patentes (sin copias).
 - `hardware/`: circuitos LiTra, LiRe PIN, LiRe S12, LiRe S13 y alimentación.
 - `firmware/DatLight_UART/`: proyecto STM32CubeIDE completo.
 - `pruebas/`: scripts Python y archivos BAT de eco básico y extendido.
@@ -63,4 +63,6 @@ En la prueba básica se transportaron 131 072 bits de datos en ambos sentidos, s
 - `documentacion/`: descripción técnica, metodología e informes.
 - `fotografias/`: evidencia fotográfica original.
 
-Esta es la presentación inicial del repositorio. La documentación y los archivos experimentales se incorporan conforme se verifican sus fuentes originales.
+- `trabajo_de_grado/`: propuesta ajustada a STM32F407VET6 y futuro documento final.
+
+Consultar el [inventario de actualización](documentacion/inventario.md) para conocer los archivos pendientes. La presencia de una sección no implica que todos sus materiales estén publicados.

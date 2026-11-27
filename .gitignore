@@ -1,0 +1,15 @@
+# Salidas de compilación y entornos locales
+.metadata/
+Debug/
+Release/
+__pycache__/
+*.pyc
+.venv/
+*.elf
+*.o
+*.map
+*.su
+*.cyclo
+.DS_Store
+Thumbs.db
+pruebas/uart_echo_*.csv
