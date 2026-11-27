@@ -1,3 +1,3 @@
 # DatLight LiTra
 
-Transmisor de nueve LED con modulación óptica OOK a partir de señal UART. Pendientes: esquemático, PCB, fotografías, lista de materiales y caracterización original.
+Desarrollamos nuestro transmisor con nueve LED y modulación óptica OOK a partir de señal UART. Tenemos pendiente publicar el esquemático, PCB, fotografías, lista de materiales y caracterización original.

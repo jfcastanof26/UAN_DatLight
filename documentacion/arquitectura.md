@@ -1,5 +1,5 @@
 # Arquitectura
 
-Dos estaciones STM32F407VET6. Cada PA9 (TX) alimenta LiTra local; cada PA10 (RX) recibe la salida de LiRe local. Los dos canales ópticos se cruzan A→B y B→A. USB CDC conecta ambas estaciones a un computador para control y resultados. En el ensayo de referencia se sustituyen los canales ópticos por cables TX/RX cruzados y GND común.
+Concebimos dos estaciones STM32F407VET6. Cada PA9 (TX) alimenta LiTra local; cada PA10 (RX) recibe la salida de LiRe local. Cruzamos los dos canales ópticos A→B y B→A. Utilizamos USB CDC para conectar ambas estaciones a un computador que controla las pruebas y recupera los resultados. En el ensayo de referencia sustituimos los canales ópticos por cables TX/RX cruzados y GND común.
 
-La versión de eco transmite un bloque completo, espera la recepción, lo devuelve sin regenerarlo y alterna iniciadores. No es full-duplex. Ethernet transparente constituye una etapa futura.
+En la versión de eco transmitimos un bloque completo, esperamos su recepción y devolvemos los bytes recibidos sin regenerarlos; alternamos los iniciadores. No implementamos full-duplex en esta etapa. La interfaz Ethernet transparente constituye una etapa futura de nuestro desarrollo.

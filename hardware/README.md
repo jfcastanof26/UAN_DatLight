@@ -1,3 +1,3 @@
 # Hardware
 
-Dos estaciones con transmisor LiTra y receptor LiRe. Véase [descripción funcional](../documentacion/circuitos.md). Los esquemáticos y archivos originales de fabricación se incorporarán tras verificar su versión.
+Concebimos dos estaciones con transmisor LiTra y receptor LiRe. Describimos su funcionamiento en nuestra [documentación de circuitos](../documentacion/circuitos.md). Incorporaremos los esquemáticos y archivos originales de fabricación tras verificar su versión.
