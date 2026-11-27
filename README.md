@@ -45,6 +45,10 @@ El firmware está desarrollado en C, con HAL y CMSIS, en una arquitectura bare m
 
 La [justificación de la plataforma digital](documentacion/plataforma_digital.md) desarrolla las características del STM32F407VET6, la tarjeta utilizada, la selección de STM32CubeIDE y la comparación con un enfoque de programación convencional mediante Arduino.
 
+## Etapas de desarrollo
+
+La primera etapa corresponde al enlace UART–OOK punto a punto y a la caracterización de LiTra y LiRe mediante STM32F407VET6 y DatLight TestBench. La segunda comprende el puente bidireccional Ethernet–UART para transportar tramas Ethernet a través del enlace óptico, con NUCLEO-F767ZI como plataforma seleccionada para la interfaz Ethernet integrada. Esta segunda etapa es una ampliación del proyecto DatLight y queda fuera del alcance del trabajo de grado actual. Su implementación y validación están pendientes. Véase la [justificación de la plataforma digital](documentacion/plataforma_digital.md#desarrollo-en-dos-etapas).
+
 ## Estado experimental — 27 de noviembre de 2026
 
 | Prueba | Firmware | Resultado |

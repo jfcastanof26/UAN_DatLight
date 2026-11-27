@@ -2,9 +2,33 @@
 
 ## 1. Requisitos de diseño
 
-DatLight utiliza comunicación asíncrona UART para representar la información binaria mediante modulación óptica OOK. La plataforma digital debe generar y recibir tramas con temporización estable, mantener la integridad de bloques, detectar errores y permitir la caracterización experimental desde un computador. La versión V1.1 opera a 2 Mbit/s, 8N1, con bloques de hasta 4096 bytes, en modalidades simplex y eco alternado. La meta de 4 Mbit/s corresponde a una etapa posterior, condicionada por el desempeño de LiTra y LiRe y la validación del sistema integrado.
+DatLight utiliza comunicación asíncrona UART para representar la información binaria mediante modulación óptica OOK. La plataforma digital debe generar y recibir tramas con temporización estable, mantener la integridad de bloques, detectar errores y permitir la caracterización experimental desde un computador. La versión V1.1 opera a 2 Mbit/s, 8N1, con bloques de hasta 4096 bytes, en modalidades simplex y eco alternado. La meta de 4 Mbit/s corresponde a una ampliación de velocidad, condicionada por el desempeño de LiTra y LiRe y la validación del sistema integrado.
 
 La selección del microcontrolador responde a estos requisitos y a la posibilidad de utilizar una arquitectura de procesamiento embebido con periféricos autónomos, sin depender de la ejecución de instrucciones por cada bit transmitido.
+
+### Desarrollo en dos etapas
+
+La selección de la plataforma digital se fundamenta en la arquitectura integral de DatLight y no únicamente en las necesidades del prototipo óptico inicial. El desarrollo se organiza en dos etapas complementarias:
+
+| Etapa | Objetivo | Plataforma |
+|---|---|---|
+| 1. Enlace óptico UART–OOK | Integración y caracterización experimental de LiTra y LiRe, comunicación bidireccional punto a punto, BER, tasa útil y tiempos de intercambio | Dos tarjetas STM32F407VET6 y DatLight TestBench |
+| 2. Puente Ethernet–UART | Transporte bidireccional de tramas Ethernet mediante el enlace óptico, con interfaces RJ45 en los extremos y transparencia de enlace para los equipos conectados | NUCLEO-F767ZI con interfaz Ethernet integrada, como selección vigente para esta etapa |
+
+La primera etapa permite determinar las limitaciones físicas del canal óptico, la velocidad sostenible y la integridad de los datos antes de incorporar el tráfico de red. La segunda etapa incorpora el puente Ethernet–UART en ambos extremos: recepción de tramas Ethernet, almacenamiento temporal, transporte por UART sobre VLC/OOK y reconstrucción de las tramas en la estación remota. El objetivo es que los equipos externos puedan comunicarse mediante Ethernet sin tener que implementar una interfaz DatLight específica ni modificar sus aplicaciones.
+
+```mermaid
+flowchart LR
+    A["Equipo Ethernet"] <-->|RJ45| B["Nodo A: Ethernet ↔ UART"]
+    B <-->|UART| C["LiTra / LiRe A"]
+    C <-->|VLC / OOK| D["LiTra / LiRe B"]
+    D <-->|UART| E["Nodo B: UART ↔ Ethernet"]
+    E <-->|RJ45| F["Router, switch o equipo Ethernet"]
+```
+
+La asimetría entre la velocidad del puerto Ethernet y el canal UART obliga a dimensionar colas, buffers, mecanismos de control de flujo o políticas de descarte y recuperación, y a evaluar la latencia y la tasa útil extremo a extremo. La transparencia de enlace no implica igualdad de velocidades ni ausencia de pérdidas bajo sobrecarga. A 2 Mbit/s con UART 8N1, el máximo nominal de datos útiles por sentido continuo es 1,6 Mbit/s; a 4 Mbit/s sería 3,2 Mbit/s, antes de descontar encapsulación, guardas y demás sobrecargas. La operación alternada puede reducir adicionalmente el rendimiento por sentido. La arquitectura de la segunda etapa deberá validarse con tráfico Ethernet real.
+
+La presencia de USART, DMA, interrupciones, temporizadores y recursos de procesamiento en la familia STM32 permite transferir los principios de diseño de la primera etapa a la segunda, aunque el firmware del puente de red requerirá una implementación específica. La tarjeta NUCLEO-F767ZI se distingue de las STM32F407VET6 utilizadas en la primera etapa. La segunda etapa no forma parte del alcance del trabajo de grado actual, que se limita al enlace bidireccional punto a punto, ni se presenta como una implementación ya validada.
 
 ## 2. Microcontrolador STM32F407VET6
 
