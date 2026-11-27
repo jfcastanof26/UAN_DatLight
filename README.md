@@ -37,32 +37,36 @@ La publicación del repositorio no constituye una licencia de explotación de la
 
 ## Arquitectura de la versión experimental
 
-Dos estaciones, cada una con un STM32F407VET6, un transmisor DatLight LiTra y un receptor DatLight LiRe. USART1 opera a 2 Mbit/s en formato 8N1, con PA9 (TX), PA10 (RX), DMA independiente y USB CDC para control desde Python.
+Dos estaciones STM32F407VET6, cada una con un transmisor DatLight LiTra y un receptor DatLight LiRe. USART1 opera a 2 Mbit/s en formato 8N1 (PA9 TX, PA10 RX), con DMA independiente y USB CDC para el control desde un computador.
 
-El enlace eléctrico de referencia se utiliza para verificar la implementación digital antes de sustituir las conexiones TX/RX cruzadas por los dos canales ópticos.
+El firmware DatLight UART V1.1 soporta simplex A→B, simplex B→A y eco alternado A→B→A y B→A→B. La modalidad de eco devuelve exactamente el bloque recibido antes de iniciar el siguiente intercambio. No se implementa full-duplex de aplicación en esta versión. El enlace eléctrico cableado es la referencia para la posterior integración óptica.
 
 ## Estado experimental — 27 de noviembre de 2026
 
-| Prueba | Estado |
-|---|---|
-| Eco eléctrico A → B → A, 4096 bytes | Satisfactoria |
-| Eco eléctrico B → A → B, 4096 bytes | Satisfactoria |
-| Prueba extendida, 1000 ecos por iniciador | Procedimiento preparado; resultados pendientes |
-| Eco óptico integrado | Pendiente de validación |
-| Ethernet–UART óptico transparente | Desarrollo futuro |
+| Prueba | Firmware | Resultado |
+|---|---|---|
+| Eco eléctrico básico | Echo V1.0 | 2/2 intercambios satisfactorios |
+| Eco eléctrico extendido parcial | Echo V1.0 | 485/485 intercambios completados; plan original de 2000 no completado |
+| Simplex y eco por consola | V1.1 | 4/4 según salida de consola; CSV no disponible |
+| Caracterización eléctrica básica desde GUI | V1.1 | 4/4 |
+| Caracterización eléctrica extendida corta desde GUI | V1.1 | 40/40 (10 repeticiones por modalidad) |
+| Última revisión gráfica de TestBench | V1.1 | Código disponible; validación en Windows pendiente |
+| Caracterización óptica integrada | — | Pendiente |
+| Ethernet–UART óptico transparente | — | Desarrollo futuro |
 
-En la prueba básica se transportaron 131 072 bits de datos en ambos sentidos, sin errores observados. El tiempo de ida y retorno registrado fue de 47 ms y 46 ms respectivamente. Esto no implica una BER real nula ni demuestra funcionamiento full-duplex.
+Los cuatro CSV originales disponibles de las pruebas de eco V1.0 y de GUI V1.1 se conservan en [resultados/enlace_electrico](resultados/enlace_electrico). Todos los intercambios registrados fueron satisfactorios. No se afirma una BER verdadera nula, funcionamiento full-duplex ni validación del enlace óptico.
 
 ## Organización del repositorio
 
-- `propiedad_intelectual/`: referencias bibliográficas de las patentes (sin copias).
-- `hardware/`: circuitos LiTra, LiRe PIN, LiRe S12, LiRe S13 y alimentación.
-- `firmware/DatLight_UART/`: proyecto STM32CubeIDE completo.
-- `pruebas/`: scripts Python y archivos BAT de eco básico y extendido.
-- `resultados/`: datos experimentales eléctricos y ópticos.
-- `documentacion/`: descripción técnica, metodología e informes.
-- `fotografias/`: evidencia fotográfica original.
-
-- `trabajo_de_grado/`: propuesta ajustada a STM32F407VET6 y futuro documento final.
+- [propiedad_intelectual/](propiedad_intelectual): referencias bibliográficas de las patentes (sin copias).
+- [hardware/](hardware): LiTra, LiRe PIN, LiRe S12, LiRe S13 y alimentación.
+- [firmware/DatLight_UART/](firmware/DatLight_UART): proyecto completo STM32CubeIDE V1.1, con archivos de configuración, código fuente, HAL, CMSIS, USB y licencias originales.
+- [firmware/versiones/](firmware/versiones): fuente histórica Echo V1.0.
+- [software/DatLight_TestBench/](software/DatLight_TestBench): aplicación gráfica, módulo de comunicación, lanzador BAT y dependencias.
+- [pruebas/](pruebas): scripts de consola, eco V1.0 y simplex/eco V1.1.
+- [resultados/](resultados): datos experimentales eléctricos y ópticos.
+- [documentacion/](documentacion): arquitectura, circuitos, firmware, metodología, informes, guía de instalación y manuales.
+- [fotografias/](fotografias): sección para evidencia fotográfica original.
+- [trabajo_de_grado/](trabajo_de_grado): propuesta ajustada a STM32F407VET6 y futuro documento final.
 
 Consultar el [inventario de actualización](documentacion/inventario.md) para conocer los archivos pendientes. La presencia de una sección no implica que todos sus materiales estén publicados.

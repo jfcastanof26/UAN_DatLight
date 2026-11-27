@@ -1,15 +1,19 @@
-# Metodología de eco
+# Metodología de caracterización — Simplex y eco alternado
 
-Conectar PA9 de A a PA10 de B y viceversa, con GND común. Alimentar por USB y no unir salidas de alimentación. Instalar pyserial. Usar COM4 y COM5 o ajustar puertos. Desde pruebas/:
+## Configuración eléctrica de referencia
 
-```bat
-python -m pip install -r requirements.txt
-python test_uart_echo.py COM4 COM5 --size 4096 --repetitions 1
-python test_uart_echo.py COM4 COM5 --size 4096 --repetitions 1000
-```
+Conectar PA9 de A a PA10 de B y viceversa, con GND común. Alimentar por USB; no unir salidas de alimentación. USART1 a 2 Mbit/s, formato 8N1. Desconectar ST-Link para las pruebas. El mismo computador controla ambas estaciones por USB CDC.
 
-Cada repetición ejecuta ABA y BAB, con semillas 17 y 91. Se arma primero al respondedor, se inicia la prueba y se espera 3 s antes de leer resultados. Aceptación: bloque completo en ambos nodos, sin errores de bits, UART, DMA ni fallos.
+## Firmware V1.1
 
-Con 1000 ecos por iniciador se verifican directamente 32768000 bits por sentido en el respondedor. Si no hay errores, bajo modelo Bernoulli independiente y constante, límite unilateral BER 95 % = 1 - 0.05^(1/N), aproximadamente 9,14e-8. El iniciador mide integridad conjunta de ida y vuelta, no BER aislada del retorno. No asumir independencia real ni extrapolar a otros patrones o condiciones.
+Desde [pruebas/](../pruebas) ejecutar `Ejecutar_UART_Simplex_Echo.bat` para la prueba de consola, o utilizar la [interfaz gráfica](../software/DatLight_TestBench) con dos COM distintos. Modalidades: AB, BA, ABA, BAB. Bloque 4096 bytes de referencia. Perfil básico: una repetición por modalidad. Extendido corto: 10 por modalidad. Extendido estadístico: 1000 por modalidad (propuesto, aún pendiente). La prueba simplex caracteriza directamente un sentido; el eco caracteriza ambos sentidos de forma alternada.
 
-Para enlace óptico retirar TX/RX cruzados y conectar LiTra y LiRe locales. Comprobar polaridad, reposo UART y niveles 3,3 V; alinear y registrar distancia, receptor, iluminación y polarización. Ejecutar primero la básica.
+La aceptación requiere cantidades completas en ambos nodos, cero discrepancias, errores UART/DMA y fallos de firmware. El CSV registra cada nodo; el JSON de TestBench conserva condiciones experimentales. Para BER directa se utilizan receptores simplex y respondedores de eco. La comparación en iniciador de eco es conjunta de ida y retorno. Para cero errores, bajo modelo independiente con probabilidad constante, límite superior unilateral 95 % = 1 - 0,05^(1/N) con N bits directamente comparados. No extrapolar a patrones o condiciones no ensayados. Los tiempos TEST_MS se registran con resolución de 1 ms; en iniciador de eco incluyen el intercambio y la finalización.
+
+## Firmware Echo V1.0 (histórico)
+
+`test_uart_echo.py COM4 COM5 --size 4096 --repetitions 1` y `--repetitions 1000` son las pruebas original básica y extendida. Se conserva la evidencia de 485 ecos completados en la prueba parcial extendida. La espera fija de 3 s por eco no se utiliza como criterio de rendimiento físico del enlace.
+
+## Integración óptica
+
+Retirar los cables TX/RX cruzados y conectar LiTra y LiRe locales. Comprobar polaridad y compatibilidad de niveles 3,3 V, alineación y reposo UART. Registrar modelo de receptor, distancia, iluminación y polarización. Ejecutar primero la prueba básica y después las extendidas. No se han publicado resultados de eco óptico integrado.
