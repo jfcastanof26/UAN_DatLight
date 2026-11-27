@@ -90,3 +90,5 @@ La decisión del equipo de desarrollo es conservar V1.1 para las pruebas óptica
 ## Herramientas de desarrollo
 
 STM32CubeIDE 1.17.0, STM32CubeMX 6.13.0, DB.6.0.130 y STM32Cube FW_F4 1.28.3. El compilador incluido en la instalación de STM32CubeIDE 1.17.0 es GNU ARM GCC 12.3.1 (GNU Tools for STM32 12.3.rel1.20240926-1715), confirmado mediante `--version`. El sistema operativo registrado es Windows 10 Pro 22H2, compilación 19045.6466. Véase [entorno de desarrollo](entorno_desarrollo.md).
+
+La [justificación de la plataforma digital](plataforma_digital.md) complementa esta descripción con la selección del MCU, la tarjeta, STM32CubeIDE y el análisis comparativo de un sketch Arduino convencional.

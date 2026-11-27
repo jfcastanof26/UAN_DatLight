@@ -7,11 +7,11 @@
 - Scripts originales de consola V1.0/V1.1; interfaz gráfica validada de referencia y revisión gráfica más reciente, BAT y dependencias.
 - Cuatro CSV originales (2 ecos básicos, 485 ecos parciales, 4 intercambios GUI básicos y 40 GUI extendidos cortos) y JSON de la GUI básica.
 - Propuesta de trabajo de grado ajustada en DOCX.
-- Documentación técnica, evaluación del aprovechamiento de recursos STM32 y secciones provisionales de guía de instalación, manual de usuario y manual técnico.
+- Documentación técnica, evaluación del aprovechamiento de recursos STM32, justificación de plataforma digital y comparación de enfoques de programación y secciones provisionales de guía de instalación, manual de usuario y manual técnico.
 
 ## Actividades pendientes
 
-- Validar en Windows la revisión gráfica más reciente y ejecutar la prueba estadística extendida V1.1.
+- Caracterizar los enlaces ópticos con V1.1; reservar las pruebas eléctricas adicionales para diagnóstico. La etapa eléctrica de referencia está concluida.
 - Completar el instalador definitivo, el logo original UAN 50 años, la guía y los manuales.
 - Incorporar resultados ópticos, fotografías originales, esquemáticos/PCB definitivos e informes originales PDF/LaTeX.
 - Verificar los números definitivos de concesión de Colombia y México; las patentes se referencian sin alojar copias.

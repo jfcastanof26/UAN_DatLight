@@ -43,6 +43,8 @@ El firmware DatLight UART V1.1 implementa simplex A→B, simplex B→A y eco alt
 
 El firmware está desarrollado en C, con HAL y CMSIS, en una arquitectura bare metal que combina DMA, interrupciones y un bucle cooperativo. Las decisiones de diseño, el aprovechamiento de recursos y las posibilidades de optimización se detallan en la [documentación del firmware](documentacion/firmware.md).
 
+La [justificación de la plataforma digital](documentacion/plataforma_digital.md) desarrolla las características del STM32F407VET6, la tarjeta utilizada, la selección de STM32CubeIDE y la comparación con un enfoque de programación convencional mediante Arduino.
+
 ## Estado experimental — 27 de noviembre de 2026
 
 | Prueba | Firmware | Resultado |
