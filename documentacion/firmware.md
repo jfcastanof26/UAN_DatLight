@@ -86,3 +86,7 @@ La lógica normal de las pruebas no utiliza `HAL_Delay()`. La arquitectura combi
 Entre las posibilidades de optimización se encuentran el uso de TIM2/TIM5, la revisión de las prioridades NVIC y las latencias, el procesamiento mediante eventos DMA de media transferencia, transferencia completa y UART IDLE para reducir el sondeo, y una tabla de búsqueda para el conteo de bits si las mediciones justifican el cambio. El DMA y los buffers estáticos constituyen una base adecuada. También cabe evaluar modos de espera compatibles con USB y USART.
 
 La decisión del equipo de desarrollo es conservar V1.1 para las pruebas ópticas inmediatas. La ocupación de CPU, los ciclos de ejecución, la latencia de interrupciones y el consumo energético aún no se han medido directamente. Las optimizaciones descritas son posibilidades de desarrollo, no mejoras implementadas ni experimentalmente validadas.
+
+## Herramientas de desarrollo
+
+STM32CubeIDE 1.17.0, STM32CubeMX 6.13.0, DB.6.0.130 y STM32Cube FW_F4 1.28.3. La versión exacta del compilador GNU ARM GCC está pendiente de registro. Véase [entorno de desarrollo](entorno_desarrollo.md).

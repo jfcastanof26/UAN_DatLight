@@ -72,3 +72,7 @@ Los cuatro CSV originales disponibles de las pruebas de eco V1.0 y de GUI V1.1 s
 - [trabajo_de_grado/](trabajo_de_grado): propuesta ajustada a STM32F407VET6 y futuro documento final.
 
 El [inventario de actualización](documentacion/inventario.md) distingue los materiales publicados de los pendientes.
+
+## Entorno de desarrollo
+
+El firmware utiliza STM32CubeIDE 1.17.0, STM32CubeMX 6.13.0 y STM32Cube FW_F4 1.28.3. El entorno local de DatLight TestBench registrado utiliza Python 3.11.9, pip 24.0, PySide6 6.12.0, PySerial 3.5, Matplotlib 3.11.2 y NumPy 2.4.6. Véase [entorno de desarrollo y reproducibilidad](documentacion/entorno_desarrollo.md).
