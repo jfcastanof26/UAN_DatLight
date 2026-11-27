@@ -6,3 +6,5 @@
 - **Hamamatsu Photonics K.K.:** fabricante de los fotomultiplicadores de silicio MPPC S12571-010C y S13360-6025CS utilizados en las variantes LiRe S12 y S13. [Sitio oficial](https://www.hamamatsu.com/), [familia SiPM/MPPC](https://www.hamamatsu.com/us/en/product/optical-sensors/mppc/mppc_mppc-array/all_products.html), [S13360-6025CS](https://hep.hamamatsu.com/eu/en/products/S13360-6025CS.html).
 
 Los créditos reconocen la procedencia de los componentes y herramientas, sin implicar patrocinio, financiación, aval o participación de los fabricantes en DatLight. Se conservan las licencias y atribuciones originales de los componentes de software de terceros. MPPC es una marca de Hamamatsu Photonics K.K.
+
+- **Vishay Semiconductors:** [ficha técnica BPW34](https://www.vishay.com/docs/81521/bpw34.pdf), utilizada como referencia del fotodiodo de LiRe PIN. El fabricante de la unidad instalada está pendiente de confirmación.

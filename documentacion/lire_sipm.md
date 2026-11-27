@@ -27,13 +27,27 @@ El S13 ofrece 36 veces el área activa y mayor ganancia típica, pero también m
 
 | Variante | Fotodetector | Función |
 |---|---|---|
-| LiRe PIN | Fotodiodo PIN | Referencia comparativa, sin multiplicación Geiger |
+| LiRe PIN | Fotodiodo PIN BPW34 | Referencia comparativa, sin multiplicación Geiger |
 | LiRe S12 | Hamamatsu S12571-010C | Evaluar un SiPM de área reducida y baja capacitancia |
 | LiRe S13 | Hamamatsu S13360-6025CS | Evaluar un SiPM de área mayor y mayor capacitancia |
 
 La arquitectura funcional incluye fotodetector, amplificador de transimpedancia (LMH6643), discriminación por comparador y salida digital compatible con la lógica de 3,3 V de los STM32. La polarización de los SiPM se genera mediante conversión DC-DC; la tensión de operación debe establecerse para cada dispositivo a partir de su ruptura, sobretensión y condiciones de temperatura. El rizado de alimentación y su acoplamiento a la señal deben caracterizarse. Los esquemáticos definitivos y los valores de componentes se incorporarán tras verificar los archivos fabricados.
 
 La comparación experimental deberá considerar distancia, iluminación, polarización, integridad de datos, BER, tasa útil y estabilidad. Las especificaciones del detector no equivalen a prestaciones del receptor completo. La integración óptica con DatLight UART V1.1 permanece como etapa de validación; el puente Ethernet–UART de la segunda etapa dependerá de sus resultados.
+
+## Fotodiodo PIN BPW34
+
+DatLight LiRe PIN utiliza el fotodiodo de silicio BPW34, sin multiplicación interna por avalancha. Como referencia técnica se utiliza la [ficha BPW34 de Vishay Semiconductors](https://www.vishay.com/docs/81521/bpw34.pdf); el fabricante de la unidad físicamente instalada aún no se ha confirmado.
+
+| Parámetro de catálogo | Valor |
+|---|---|
+| Área sensible | 7,5 mm² |
+| Rango espectral (10 % de sensibilidad relativa) | 430–1100 nm |
+| Pico de sensibilidad | 900 nm |
+| Capacitancia típica a 0 V, 1 MHz, oscuridad | 70 pF |
+| Capacitancia típica a 3 V, 1 MHz, oscuridad | 25 pF |
+
+Estos valores son de referencia, no mediciones del receptor. El BPW34 permite contrastar la respuesta de un detector PIN con los SiPM, teniendo en cuenta la distinta ganancia interna, área, capacitancia, ruido y polarización. La velocidad del receptor completo depende también del TIA y comparador y requiere validación experimental.
 
 ## Créditos
 
