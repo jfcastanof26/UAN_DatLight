@@ -50,6 +50,30 @@ Los tres inventores indicados anteriormente están asociados a estas referencias
 
 La publicación del repositorio no constituye una licencia de explotación de las patentes ni una autorización general para reutilizar el código. Las licencias originales de los componentes de terceros se conservan; la licencia del código propio está pendiente de definición.
 
+## Trayectoria científica y tecnológica de DatLight
+
+```mermaid
+timeline
+    title Evolución de DatLight
+    section Investigación científica
+        2013–2016 : Investigación VLC con SiPM en LabDet-UAN
+        2015 : Publicación internacional SPIE
+        2016 : Publicación ICHEP, Chicago
+    section Propiedad intelectual
+        2017–2020 : Solicitudes de patente en Colombia, Estados Unidos y México
+        2021 : Concesión de la patente estadounidense US11177882B2
+    section Desarrollo tecnológico
+        2026 · Etapa 1 : Trabajo de grado de Santiago Rodríguez Bohada y Karol Mancera
+                       : Enlace óptico UART–OOK y caracterización LiTra / LiRe
+        Convocatoria 2026 · Etapa 2 : Prototipo integral financiado por la UAN
+                                    : Responsable — Dr. Javier Castaño
+                                    : Puente Ethernet–UART y navegación en Internet (objetivos por validar)
+```
+
+La línea de tiempo distingue los antecedentes científicos y de propiedad intelectual de las dos etapas del desarrollo actual. La segunda etapa se fundamenta en los resultados de la primera; la navegación en Internet permanece como objetivo pendiente de validación.
+
+Referencias: [publicaciones científicas](documentacion/publicaciones.md), [propiedad intelectual](propiedad_intelectual/README.md) y [trabajo de grado](trabajo_de_grado/README.md).
+
 ## Arquitectura de la versión experimental
 
 La arquitectura comprende dos estaciones STM32F407VET6, cada una prevista con un transmisor DatLight LiTra y un receptor DatLight LiRe. USART1 opera a 2 Mbit/s en formato 8N1 (PA9 TX, PA10 RX), con DMA independiente y USB CDC para el control de las estaciones desde un computador.
