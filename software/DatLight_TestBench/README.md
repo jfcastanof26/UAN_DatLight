@@ -1,0 +1,3 @@
+# DatLight TestBench V1.1
+
+Aplicación PySide6 para Windows; requiere Python 3.11 o 3.12 recomendado. Ejecutar `Ejecutar_DatLight_TestBench.bat` con los cuatro archivos de esta carpeta juntos. Primera instalación puede requerir Internet. Seleccionar dos COM distintos, verificar firmware V1.1 y ejecutar caracterización básica o extendida. La revisión de interfaz anterior superó la prueba básica y 10 repeticiones por modalidad. El archivo gráfico actual incluye mejoras de análisis y presentación; pendiente de verificar esta revisión en Windows. No requiere cambiar firmware. Instalador definitivo y logo institucional pendientes.

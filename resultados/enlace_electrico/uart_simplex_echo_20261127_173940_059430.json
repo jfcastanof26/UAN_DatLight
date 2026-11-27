@@ -1,0 +1,19 @@
+{
+  "a": "COM4",
+  "b": "COM5",
+  "size": 4096,
+  "reps": 1,
+  "modes": [
+    "AB",
+    "BA",
+    "ABA",
+    "BAB"
+  ],
+  "enlace": "Eléctrico",
+  "LiRe_A": "No aplica",
+  "LiRe_B": "No aplica",
+  "distancia_cm": "",
+  "iluminacion_lux": "",
+  "observaciones": "",
+  "firmware": "DATLIGHT UART V1.1 2000000 8N1"
+}
