@@ -29,6 +29,13 @@ El desarrollo del prototipo integral de DatLight, con capacidad proyectada de na
 
 La financiación institucional y la responsabilidad de la segunda etapa se registran conforme a la información del equipo de desarrollo; no se consigna número de contrato, monto ni fechas administrativas no aportadas.
 
+## Antecedentes científicos (2015–2016)
+
+- R. M. Gutierrez, A. I. Hernandez, L. F. Castaneda y J. F. Castano (2015). *The silicon photomultiplier as a metasystem with designed electronics as metadevice for a new receiver-emitter in visible light communications*. Proc. SPIE 9544, 95441P. [DOI](https://doi.org/10.1117/12.2190161) · [arXiv](https://arxiv.org/abs/1508.01924).
+- L. F. Castañeda, J. F. Castaño, R. M. Gutierrez, A. I. Hernandez y H. Yepes-Ramirez (2016). *High-speed visible light communication system based on SiPM*. PoS(ICHEP2016)842. [DOI](https://doi.org/10.22323/1.282.0842) · [CERN Indico](https://indico.cern.ch/event/432527/contributions/1072463/).
+
+Estas publicaciones constituyen los antecedentes científicos del desarrollo de DatLight. Véase [publicaciones y contexto científico](documentacion/publicaciones.md) y [referencias BibTeX](documentacion/referencias.bib).
+
 ## Propiedad intelectual
 
 El receptor óptico LiRe se relaciona con la familia de patentes sobre recepción de señales ópticas de baja potencia en condiciones de alta incidencia de luz de fondo:

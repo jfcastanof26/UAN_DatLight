@@ -20,3 +20,5 @@ Inventores: Luis Fernando Castañeda Melo (Q. E. P. D.), Javier Fernando Castañ
 El aporte tecnológico se relaciona con la recepción de señales digitales visibles de baja potencia en presencia de iluminación de fondo elevada, mediante un fotodetector constituido por una matriz de fotodiodos de avalancha con salida analógica sumada y una cadena electrónica de acondicionamiento. El diseño patentado está orientado a la operación sin filtros ópticos. DatLight LiRe S12 y S13 se desarrollan en continuidad con este antecedente; las realizaciones actuales y su desempeño requieren su propia validación. El receptor PIN constituye una referencia comparativa y no se identifica como una realización SiPM de la patente.
 
 [Documento de patente US11177882B2, reivindicaciones y figuras](https://patents.google.com/patent/US11177882B2/en) · [USPTO Patent Center](https://patentcenter.uspto.gov/).
+
+Los antecedentes científicos publicados en 2015 y 2016 se recogen en [publicaciones](../documentacion/publicaciones.md).

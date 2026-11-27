@@ -52,3 +52,5 @@ Estos valores son de referencia, no mediciones del receptor. El BPW34 permite co
 ## Créditos
 
 Hamamatsu Photonics K.K. es el fabricante de los dispositivos MPPC empleados. STMicroelectronics es el fabricante de los microcontroladores y proveedor del entorno STM32 utilizado. Véase [reconocimientos tecnológicos](creditos_tecnologicos.md).
+
+Los antecedentes científicos publicados en 2015 y 2016 se recogen en [publicaciones](publicaciones.md).
